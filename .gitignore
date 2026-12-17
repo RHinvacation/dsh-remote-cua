@@ -1,0 +1,16 @@
+# Dependencies and build outputs
+node_modules/
+dist/
+payload/
+*.exe
+*.dll
+*.log
+*.zip
+*.tar.gz
+
+# Runtime configuration / secrets
+bridge.json
+.env
+.env.*
+*.key
+*.pem
