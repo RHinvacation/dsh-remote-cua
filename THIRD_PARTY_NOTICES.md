@@ -1,19 +1,26 @@
-# Third-Party Notices
+# Third-Party Notices / 第三方开源声明
 
-This repository contains a minimal remote-transport adaptation of the official DeepSeek Harness Computer Use provider. Original adaptation and Bridge code by RHinvacation is licensed under the MIT + NO CLAUDE License (MITNC-1.0, SPDX: `LicenseRef-MITNC-1.0`); see `LICENSE`. Upstream DeepSeek Harness components and modified portions derived from them remain under their original licenses below; MITNC-1.0 does not alter third-party licenses.
+This repository contains original code by RHinvacation (remote-adaptation provider integration, stdio proxy, Windows Bridge and related files) and a modified upstream provider file. The **MIT + NO CLAUDE License (MITNC-1.0, SPDX: `LicenseRef-MITNC-1.0`)** in [LICENSE](LICENSE) applies **only** to original code by RHinvacation. It is source-available, not an OSI-approved open-source license, and excludes Anthropic, PBC and its Affiliates as defined therein.
 
-## DeepSeek Harness computer-use packages
+本仓库包含 RHinvacation 的自研代码，以及对上游 DeepSeek Harness Computer Use provider 的修改副本。根目录 `LICENSE` 的 MITNC-1.0 仅适用于 RHinvacation 自研代码；下列源自上游的派生副本及上游组件**仍属上游 MIT/BSD-3-Clause，不在 MITNC 覆盖范围**，其版权与许可声明均予保留。
 
-- Project: DeepSeek Harness (`@deepseek-ai/dsh`, `@deepseek-ai/dsh-cua`, `@deepseek-ai/dsh-cua-windows`)
-- Upstream repository: https://github.com/deepseek-ai/deepseek-harness
-- Version referenced for this release: `0.3.0-rc.3`
-- License: MIT
-- Files in this repository derived from upstream:
-  - `provider/dsh-cua-remote/lib/index.js` — adapted from `@deepseek-ai/dsh-cua-windows/lib/index.js` (rc3). Only remote transport changes are applied: host identity, helperPath, stdio transport, fixed rc3 helper runtime key.
-  - `provider/dsh-cua-remote/cordis.patch.yml`, `package.json` — DSH bundle metadata derived from the upstream integration shape.
+## Upstream packages and versions
+
+- **DeepSeek Harness** — upstream repository: https://github.com/deepseek-ai/deepseek-harness ; npm packages: `@deepseek-ai/dsh`, `@deepseek-ai/dsh-cua@0.3.0-rc.3`, `@deepseek-ai/dsh-cua-windows@0.3.0-rc.3`
+- Upstream license for the referenced rc3 packages: **MIT**, Copyright (c) 2026 DeepSeek (verified from the published `0.3.0-rc.3` package tarballs and package metadata).
 - The official `@deepseek-ai/dsh-cua`, `@deepseek-ai/dsh-cua-windows` packages and related DeepSeek Harness runtime packages are dependencies installed separately from this repository and remain under their respective upstream licenses.
 
-### Official Windows helper ("dsh-cua-windows.exe")
+## File-by-file classification
+
+| File in this repository | Classification / upstream source | License and MITNC coverage | SPDX header |
+| --- | --- | --- | --- |
+| `provider/dsh-cua-remote/lib/index.js` | **Modified copy / derivation** of `@deepseek-ai/dsh-cua-windows@0.3.0-rc.3/lib/index.js` (MIT). Only remote transport changes: `host = "remote"`, `helperPath` → stdio proxy, `transport = "stdio"`, fixed official rc3 `runtimeKey`. | **Upstream MIT**; 仍属上游 MIT/BSD-3-Clause，不在 MITNC 覆盖范围. Original upstream copyright/license notice retained. | `// SPDX-License-Identifier: MIT` |
+| `provider/dsh-cua-remote/cordis.patch.yml` | **Derived from** the upstream DSH bundle integration shape/config conventions (enable `ui-cua`, disable local `cua-windows`, insert remote provider into `cua-runtime`). | **Upstream-derived MIT**; 仍属上游 MIT/BSD-3-Clause，不在 MITNC 覆盖范围. | `# SPDX-License-Identifier: MIT` |
+| `provider/dsh-cua-remote/package.json` | Project package metadata plus upstream dependency declarations (`@deepseek-ai/dsh-cua@0.3.0-rc.3`, `@deepseek-ai/dsh-cua-windows` peer/runtime packages, etc.) following the upstream bundle conventions. No upstream implementation code is copied into this JSON. | Upstream dependencies remain **MIT** and are outside MITNC. The package `license` field is `SEE LICENSE IN LICENSE` (npm metadata pointing to root `LICENSE`); it is not `MIT`, and it does not relicense any upstream-derived file. | (JSON has no comments) |
+| `bridge/windows/main.go` | Original Windows green Bridge source written by RHinvacation (Go stdlib only; does not vendor upstream helper binaries). | **MITNC-1.0** only. | `// SPDX-License-Identifier: LicenseRef-MITNC-1.0` |
+| `bridge/windows/go.mod` | Original project build metadata; Go standard library only. | Project file; **MITNC-1.0** (Go runtime itself remains BSD-3-Clause). | `// SPDX-License-Identifier: LicenseRef-MITNC-1.0` |
+| `provider/bin/dsh-remote-cua-windows` | Original Linux-side stdio proxy written by RHinvacation. | **MITNC-1.0** only. | `// SPDX-License-Identifier: LicenseRef-MITNC-1.0` |
+| `VERSION`, `.gitignore`, `README.md`, `CHANGELOG.md`, `THIRD_PARTY_NOTICES.md`, `LICENSE` | Original project documentation/metadata (upstream names and license texts quoted for attribution). | Project docs covered by MITNC-1.0 except quoted upstream notices, which remain upstream MIT/BSD-3-Clause. | n/a |
 
 The official Windows helper binaries, bundled third-party assemblies and related payload files are **not included** in this repository or its release archives. Follow the official DeepSeek Harness Windows distribution and its accompanying license/notice terms when obtaining and using those files. The Windows Bridge source expects those files to be supplied locally under `bridge/windows/payload/win-x64/` at build time.
 
@@ -23,7 +30,7 @@ The official Windows helper binaries, bundled third-party assemblies and related
 
 ## Node.js dependencies
 
-The stdio proxy and provider bundle are designed for Node.js 22+ and run against a DeepSeek Harness installation which supplies shared modules such as `ws`, `zod`, `@deepseek-ai/schemastery`, `@deepseek-ai/dsh-llm`, `@deepseek-ai/dsh-cua`, etc. Those modules are not vendored here and remain under their respective licenses.
+The stdio proxy and provider bundle are designed for Node.js 22+ and run against a DeepSeek Harness installation which supplies shared modules such as `ws`, `zod`, `@deepseek-ai/schemastery`, `@deepseek-ai/dsh-llm`, `@deepseek-ai/dsh-cua`, etc. Those modules are not vendored here and remain under their respective licenses (the referenced DeepSeek Harness packages are MIT; other dependencies are under their respective upstream licenses).
 
 ## Trademarks
 
@@ -34,7 +41,7 @@ DeepSeek, DeepSeek Harness and associated names/logos are trademarks or register
 ```text
 MIT License
 
-Copyright (c) DeepSeek Harness contributors
+Copyright (c) 2026 DeepSeek
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -54,3 +61,13 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+## BSD 3-Clause License (upstream/toolchain components where applicable)
+
+Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.
+2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.
+3. Neither the name of the copyright holder nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.

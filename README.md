@@ -79,6 +79,8 @@ Bridge 启动时会校验内嵌 helper 的 SHA-256，并按哈希值释放到 `%
 
 ## 许可与声明
 
-- 本仓库自研远程适配与 Bridge 代码：MIT + NO CLAUDE License (MITNC-1.0，SPDX：`LicenseRef-MITNC-1.0`)，见 `LICENSE`；该许可排除 Anthropic, PBC 及其关联方，属于 source-available，并非 OSI 认可的开源许可；
-- 上游 DeepSeek Harness 组件与官方 helper 仍适用各自原有许可（官方包为 MIT，helper 可能含其他第三方组件，其使用与再分发遵循官方随附许可）；MITNC-1.0 不改变上游第三方许可；
-- 详见 `THIRD_PARTY_NOTICES.md`。DeepSeek 名称与图标为其权利人资产，本项目与 DeepSeek 官方无隶属或背书关系。
+本仓库自研的远程适配 provider 与 Windows Bridge：MITNC-1.0（source-available，非 OSI 认证开源许可证），见 [LICENSE](LICENSE)。
+
+v1.0.1 及更早版本按分发时的 MIT 条款继续有效（不追溯、不回填）；自换证 commit `926f6cb723a06bb0afea4ec0904c19a882a7bb71`（2026-12-22，`docs: adopt MIT + NO CLAUDE License (MITNC-1.0)`）起，主分支源码适用 MITNC-1.0；下一发布版（拟 v1.1.0）将是首个 MITNC 版本。
+
+上游 DeepSeek Harness 组件与官方 helper 按其各自上游许可授权（MIT / BSD-3-Clause 等），不在 MITNC 覆盖范围内；详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。DeepSeek 名称与图标为其权利人资产，本项目与 DeepSeek 官方无隶属或背书关系。
