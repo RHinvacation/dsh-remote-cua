@@ -1,6 +1,6 @@
 # Third-Party Notices
 
-This repository contains a minimal remote-transport adaptation of the official DeepSeek Harness Computer Use provider. The original copyright and license notices are retained below for the relevant upstream components.
+This repository contains a minimal remote-transport adaptation of the official DeepSeek Harness Computer Use provider. Original adaptation and Bridge code by RHinvacation is licensed under the MIT + NO CLAUDE License (MITNC-1.0, SPDX: `LicenseRef-MITNC-1.0`); see `LICENSE`. Upstream DeepSeek Harness components and modified portions derived from them remain under their original licenses below; MITNC-1.0 does not alter third-party licenses.
 
 ## DeepSeek Harness computer-use packages
 
